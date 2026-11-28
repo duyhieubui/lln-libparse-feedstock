@@ -1,0 +1,38 @@
+schema_version: 1
+package:
+  name: lln-libparse
+  version: "0.56.0"
+source:
+  url: https://files.pythonhosted.org/packages/17/28/70011f1ad509af0d481c581c07243e20ee47e808873709405f28a589d42d/lln_libparse-0.56.0.tar.gz
+  sha256: 7622424c318e0dfc253a7ee841d2a4fdfd9fbcefd07d7b958347bbfc2ecdda2c
+build:
+  number: 0
+  skip: not (linux and x86_64)
+  script: $PYTHON -m pip install . --no-build-isolation --no-deps --no-index
+requirements:
+  build:
+    - ${{ compiler('c') }}
+    - ${{ compiler('cxx') }}
+    - ${{ stdlib('c') }}
+  host:
+    - python
+    - pip
+    - setuptools
+    - wheel
+    - pybind11 >=3
+  run:
+    - python ${{ python }}
+    - wheel
+tests:
+  - script:
+      - python -c 'import libparse; assert libparse.__version__ == "0.56.0"'
+about:
+  homepage: https://pypi.org/project/lln-libparse/
+  license: Apache-2.0 AND ISC AND MIT
+  license_file:
+    - ${{ RECIPE_DIR }}/LICENSE
+    - Readme.md
+  summary: Python bindings for Yosys's Liberty file parser
+extra:
+  recipe-maintainers:
+    - duyhieubui

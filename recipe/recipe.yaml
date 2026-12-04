@@ -6,10 +6,9 @@ source:
   url: https://files.pythonhosted.org/packages/17/28/70011f1ad509af0d481c581c07243e20ee47e808873709405f28a589d42d/lln_libparse-0.56.0.tar.gz
   sha256: 7622424c318e0dfc253a7ee841d2a4fdfd9fbcefd07d7b958347bbfc2ecdda2c
   patches:
-    - if: win
-      then: windows-liberty-parser.patch
+    - portable-liberty-parser.patch
 build:
-  number: 1
+  number: 2
   skip: not (x86_64 and (linux or win))
   script:
     - if: win
